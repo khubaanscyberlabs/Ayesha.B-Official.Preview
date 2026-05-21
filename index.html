@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rose-noir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayesha.B Official — Sample Website Preview</title>
+  <meta name="description" content="Sample website preview concept for Ayesha.B Official, Bhendi Bazaar, Mumbai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #100b0f;
+      --surface: #1b1118;
+      --surface-2: #261820;
+      --text: #fff7f8;
+      --muted: #d9bfc6;
+      --accent: #d8a13b;
+      --accent-2: #9f2847;
+      --accent-3: #f5d7dd;
+      --border: rgba(255,255,255,.14);
+      --shadow: 0 24px 80px rgba(0,0,0,.28);
+      --hero-overlay: linear-gradient(120deg, rgba(16,11,15,.96) 0%, rgba(16,11,15,.72) 45%, rgba(159,40,71,.35) 100%);
+    }
+
+    html[data-theme="emerald-gold"] {
+      --bg: #061512;
+      --surface: #0c211d;
+      --surface-2: #113128;
+      --text: #f8fff8;
+      --muted: #bdd6cb;
+      --accent: #d9b45a;
+      --accent-2: #0f766e;
+      --accent-3: #dff5ec;
+      --border: rgba(255,255,255,.14);
+      --hero-overlay: linear-gradient(120deg, rgba(6,21,18,.96) 0%, rgba(6,21,18,.74) 48%, rgba(15,118,110,.38) 100%);
+    }
+
+    html[data-theme="ivory-maroon"] {
+      --bg: #fbf3e8;
+      --surface: #fffaf3;
+      --surface-2: #f6e6d8;
+      --text: #2b1115;
+      --muted: #785d5f;
+      --accent: #b9822b;
+      --accent-2: #7c1d32;
+      --accent-3: #3a151c;
+      --border: rgba(43,17,21,.14);
+      --shadow: 0 24px 80px rgba(124,29,50,.12);
+      --hero-overlay: linear-gradient(120deg, rgba(251,243,232,.96) 0%, rgba(251,243,232,.76) 48%, rgba(124,29,50,.18) 100%);
+    }
+
+    html[data-theme="royal-teal"] {
+      --bg: #071a22;
+      --surface: #0d2530;
+      --surface-2: #123848;
+      --text: #f5fbff;
+      --muted: #b7d4db;
+      --accent: #c7a44b;
+      --accent-2: #0ea5a3;
+      --accent-3: #e7fbfb;
+      --border: rgba(255,255,255,.14);
+      --hero-overlay: linear-gradient(120deg, rgba(7,26,34,.96) 0%, rgba(7,26,34,.72) 50%, rgba(14,165,163,.34) 100%);
+    }
+
+    html[data-theme="pearl-pink"] {
+      --bg: #fff6f8;
+      --surface: #ffffff;
+      --surface-2: #fde8ee;
+      --text: #2d1520;
+      --muted: #7d5d68;
+      --accent: #be8b2d;
+      --accent-2: #c94f77;
+      --accent-3: #381922;
+      --border: rgba(45,21,32,.12);
+      --shadow: 0 24px 80px rgba(201,79,119,.13);
+      --hero-overlay: linear-gradient(120deg, rgba(255,246,248,.96) 0%, rgba(255,246,248,.74) 50%, rgba(201,79,119,.20) 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .preview-ribbon {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      text-align: center;
+      padding: 8px 14px;
+      background: var(--accent-2);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 33px;
+      z-index: 99;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 48px;
+      object-fit: contain;
+      background: rgba(255,255,255,.86);
+      border-radius: 14px;
+      padding: 6px 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.10);
+    }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    .btn, button.btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 107px);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay), url("https://ayeshab.com/cdn/shop/files/ayesha-b-3pcs-roya-1203201270.jpg?v=1773184986&width=2554") center/cover;
+      opacity: .95;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -120px;
+      top: 60px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 68%);
+      filter: blur(12px);
+      opacity: .6;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 44px;
+      align-items: center;
+      padding: 86px 0 76px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", serif;
+      line-height: .96;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 104px);
+      max-width: 840px;
+      margin-top: 24px;
+      letter-spacing: -.045em;
+    }
+
+    .hero-text {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--muted);
+      max-width: 650px;
+      margin: 24px 0 34px;
+    }
+
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 40px;
+      max-width: 720px;
+    }
+
+    .stat {
+      background: color-mix(in srgb, var(--surface) 76%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(16px);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .hero-card {
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      transform: rotate(1.5deg);
+    }
+
+    .hero-card img {
+      height: 610px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 26px;
+    }
+
+    .hero-card-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 8px 2px;
+    }
+
+    .hero-card-caption h3 { font-size: 26px; }
+    .hero-card-caption p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+    .theme-panel {
+      position: fixed;
+      right: 18px;
+      top: 134px;
+      z-index: 110;
+      width: 220px;
+      padding: 12px;
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    .theme-panel h4 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+    }
+
+    .theme-grid { display: grid; gap: 8px; }
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      transition: .2s ease;
+    }
+    .theme-btn:hover, .theme-btn.active { border-color: var(--accent); color: var(--accent); }
+    .swatch { width: 30px; height: 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); }
+    .swatch.rose { background: linear-gradient(90deg, #100b0f, #9f2847, #d8a13b); }
+    .swatch.emerald { background: linear-gradient(90deg, #061512, #0f766e, #d9b45a); }
+    .swatch.ivory { background: linear-gradient(90deg, #fbf3e8, #7c1d32, #b9822b); }
+    .swatch.teal { background: linear-gradient(90deg, #071a22, #0ea5a3, #c7a44b); }
+    .swatch.pearl { background: linear-gradient(90deg, #fff6f8, #c94f77, #be8b2d); }
+
+    section { padding: 84px 0; }
+    .container { width: min(1180px, calc(100% - 32px)); margin: auto; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(40px, 5.8vw, 72px); letter-spacing: -.035em; }
+    .section-head p { max-width: 500px; color: var(--muted); margin: 0; }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .collection-card, .product-card, .info-card, .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0,0,0,.08);
+      transition: .25s ease;
+    }
+
+    .collection-card:hover, .product-card:hover, .info-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+
+    .collection-card {
+      min-height: 250px;
+      padding: 26px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .collection-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -50px;
+      bottom: -50px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent 72%);
+    }
+
+    .collection-card span {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .collection-card h3 { font-size: 34px; margin-top: 18px; }
+    .collection-card p { color: var(--muted); margin: 14px 0 0; position: relative; z-index: 1; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-image-wrap { position: relative; overflow: hidden; background: var(--surface-2); }
+    .product-image-wrap img { width: 100%; height: 390px; object-fit: cover; transition: .35s ease; }
+    .product-card:hover img { transform: scale(1.045); }
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(14px);
+    }
+
+    .product-body { padding: 18px; }
+    .product-body h3 { font-size: 27px; }
+    .product-body p { color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
+    .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+    .mini-cta { color: var(--accent); font-weight: 900; }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .store-photo {
+      min-height: 640px;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface-2);
+    }
+    .store-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .info-stack { display: grid; gap: 16px; }
+    .info-card { padding: 28px; }
+    .info-card h3 { font-size: 34px; margin-bottom: 12px; }
+    .info-card p { margin: 0; color: var(--muted); }
+    .info-row { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .info-row:last-child { border-bottom: 0; }
+    .info-row strong { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .10em; }
+    .info-row span { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      counter-reset: step;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 26px;
+      position: relative;
+    }
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: inline-flex;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--accent-2) 20%, transparent);
+      color: var(--accent);
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+    .step h3 { font-size: 28px; margin-bottom: 10px; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .review-card {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--accent-2) 18%, var(--surface)));
+    }
+    .review-card h2 { font-size: clamp(36px, 5vw, 60px); margin-bottom: 14px; }
+    .review-card p { color: var(--muted); max-width: 760px; margin: 0; }
+
+    footer {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--muted); }
+    .footer-inner strong { color: var(--text); }
+    .sample-note { font-size: 12px; max-width: 720px; }
+
+    .float-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      background: #25d366;
+      color: #fff;
+      border: 0;
+      box-shadow: 0 18px 50px rgba(37,211,102,.28);
+    }
+
+    @media (max-width: 1060px) {
+      .theme-panel { position: static; width: min(1180px, calc(100% - 32px)); margin: 16px auto 0; }
+      .theme-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .theme-btn { justify-content: center; flex-direction: column; border-radius: 18px; }
+      .hero-inner, .split { grid-template-columns: 1fr; }
+      .hero-card { transform: none; max-width: 620px; }
+      .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .navbar { top: 49px; }
+      .nav-inner { min-height: 72px; width: min(100% - 22px, 1180px); }
+      .brand-title { font-size: 21px; }
+      .brand-logo { width: 58px; height: 42px; }
+      .nav-actions .btn:not(.btn-primary) { display: none; }
+      .hero-inner { width: min(100% - 22px, 1180px); padding-top: 52px; }
+      .hero-stats, .collection-grid, .product-grid, .steps { grid-template-columns: 1fr; }
+      .hero-card img { height: 500px; }
+      .theme-grid { grid-template-columns: 1fr 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .info-row { grid-template-columns: 1fr; }
+      .review-card { grid-template-columns: 1fr; }
+      .footer-inner { display: block; }
+      .float-whatsapp { left: 18px; right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">Sample preview concept — created for owner review, not final website</div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Ayesha.B Official home">
+        <img class="brand-logo" src="https://ayeshab.com/cdn/shop/files/ayesha--2_a2f0f50a-1ba2-40af-9d2e-79f1b1db0e0c.png?v=1753884284&width=330" alt="Ayesha.B logo" />
+        <div>
+          <div class="brand-title">Ayesha.B Official</div>
+          <div class="brand-subtitle">Bhendi Bazaar • Mumbai</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#collections">Collections</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#store">Visit Store</a>
+        <a href="#experience">How it works</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="https://maps.google.com/?q=Shop%20No%2011%2C%20Miya%20Ahmed%20Chotani%20Marg%2C%2043-A%2C%20Mohammed%20Ali%20Rd%2C%20Ajmer%2C%20Bhendi%20Bazaar%2C%20Mumbai%20400003" target="_blank" rel="noopener">Directions</a>
+        <a class="btn btn-primary" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20saw%20your%20Ayesha.B%20Official%20catalogue%20preview.%20Please%20share%20more%20details." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+
+  <aside class="theme-panel" aria-label="Colour options">
+    <h4>Try colour options</h4>
+    <div class="theme-grid">
+      <button class="theme-btn active" data-theme="rose-noir"><span>Rose Noir</span><i class="swatch rose"></i></button>
+      <button class="theme-btn" data-theme="emerald-gold"><span>Emerald Gold</span><i class="swatch emerald"></i></button>
+      <button class="theme-btn" data-theme="ivory-maroon"><span>Ivory Maroon</span><i class="swatch ivory"></i></button>
+      <button class="theme-btn" data-theme="royal-teal"><span>Royal Teal</span><i class="swatch teal"></i></button>
+      <button class="theme-btn" data-theme="pearl-pink"><span>Pearl Pink</span><i class="swatch pearl"></i></button>
+    </div>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Sample catalogue website preview</span>
+          <h1>Elegant occasion wear, now easier to explore online.</h1>
+          <p class="hero-text">A premium mobile-friendly concept for Ayesha.B Official where customers can browse collections, enquire on WhatsApp, get directions, and understand the store before visiting.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#catalogue">Explore sample catalogue</a>
+            <a class="btn" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20want%20to%20enquire%20about%20Ayesha.B%20Official%20collections." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>01</strong><span>Catalogue-style product browsing</span></div>
+            <div class="stat"><strong>05</strong><span>Colour styles for owner selection</span></div>
+            <div class="stat"><strong>24/7</strong><span>WhatsApp enquiry ready</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="https://ayeshab.com/cdn/shop/files/ayesha-b-3pcs-mahideen-1200593124.jpg?v=1761853692&width=1800" alt="Ayesha.B occasion wear sample" />
+          <div class="hero-card-caption">
+            <div>
+              <h3>Festive edits</h3>
+              <p>3-piece suits • formal wear • stitched collections</p>
+            </div>
+            <a class="mini-cta" href="#catalogue">View</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections">
+      <div class="container">
+        <div class="section-head">
+          <h2>Collections designed for quick discovery.</h2>
+          <p>Structured sections help visitors understand what the shop offers before calling or visiting. The final website can use the owner’s actual categories, stock and photos.</p>
+        </div>
+        <div class="collection-grid">
+          <article class="collection-card"><span>New Arrivals</span><div><h3>Latest edits</h3><p>Fresh looks for walk-in and WhatsApp enquiries.</p></div></article>
+          <article class="collection-card"><span>Stitched</span><div><h3>Ready to wear</h3><p>Clean category structure for daily, semi-formal and formal looks.</p></div></article>
+          <article class="collection-card"><span>Formal</span><div><h3>Occasion wear</h3><p>Premium product cards for weddings, festive events and parties.</p></div></article>
+          <article class="collection-card"><span>Unstitched</span><div><h3>Fabric sets</h3><p>Display lawn, luxury lawn and formal edit collections.</p></div></article>
+          <article class="collection-card"><span>Accessories</span><div><h3>Scarfs & stoles</h3><p>Optional add-on section for related products and upsell.</p></div></article>
+          <article class="collection-card"><span>Sale</span><div><h3>Offers</h3><p>Highlight limited availability without forcing full online payment.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogue">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sample catalogue layout.</h2>
+          <p>These are public sample product visuals used only to show the look and feel. The final site should use Ayesha.B Official Mumbai’s confirmed product photos and pricing.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="badge">Luxury Chiffon</span>
+              <img src="https://ayeshab.com/cdn/shop/files/ayesha-b-3pcs-roya-1203201270.jpg?v=1773184986&width=1600" alt="3pcs Roya" />
+            </div>
+            <div class="product-body">
+              <h3>3pcs Roya</h3>
+              <p>Embroidered three-piece outfit with a formal festive finish.</p>
+              <div class="product-meta"><span>Sizes: S / M / L</span><a class="mini-cta" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20please%20share%20availability%20for%203pcs%20Roya." target="_blank" rel="noopener">Ask</a></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="badge">Organza</span>
+              <img src="https://ayeshab.com/cdn/shop/files/ayesha-b-3pcs-mahideen-1200593124.jpg?v=1761853692&width=1600" alt="3pcs Mahideen" />
+            </div>
+            <div class="product-body">
+              <h3>3pcs Mahideen</h3>
+              <p>Frock, dupatta and potli-inspired festive presentation.</p>
+              <div class="product-meta"><span>Enquire for stock</span><a class="mini-cta" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20please%20share%20availability%20for%203pcs%20Mahideen." target="_blank" rel="noopener">Ask</a></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="badge">Chiffon</span>
+              <img src="https://ayeshab.com/cdn/shop/files/ayesha-b-3pcs-surkhaab-1200572399.jpg?v=1761846485&width=1600" alt="3pcs Surkhaab" />
+            </div>
+            <div class="product-body">
+              <h3>3pcs Surkhaab</h3>
+              <p>Premium darker festive edit with elegant embroidery.</p>
+              <div class="product-meta"><span>Sizes: S / M / L</span><a class="mini-cta" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20please%20share%20availability%20for%203pcs%20Surkhaab." target="_blank" rel="noopener">Ask</a></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="badge">Eid Edit</span>
+              <img src="https://ayeshab.com/cdn/shop/files/ayesha-b-small-red-3pcs-malaika-1182335011.png?v=1753886531&width=1000" alt="3pcs Malaika" />
+            </div>
+            <div class="product-body">
+              <h3>3pcs Malaika</h3>
+              <p>Red organza suit concept for festive and occasion wear.</p>
+              <div class="product-meta"><span>WhatsApp order</span><a class="mini-cta" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20please%20share%20availability%20for%203pcs%20Malaika." target="_blank" rel="noopener">Ask</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="store">
+      <div class="container split">
+        <div class="store-photo">
+          <img src="https://lh3.googleusercontent.com/q8m_a_TeXMj-XIlHUl0b48gczsuA4TlwRIOAYImnQ6vfV3rWyaME0iyl7N3j8sfeO9YC-qDSvsny5Rfx1yGrYs979V2s23WpR9redHFV%3Dw1600-rw" alt="Ayesha.B Official storefront" />
+        </div>
+        <div class="info-stack">
+          <div class="info-card">
+            <h3>Visit Ayesha.B Official</h3>
+            <p>A clean location section can convert Google search visitors into calls, WhatsApp enquiries and store visits.</p>
+            <div class="info-row"><strong>Address</strong><span>Shop No 11, Miya Ahmed Chotani Marg, 43-A, Mohammed Ali Road, Ajmer, Bhendi Bazaar, Bhuleshwar, Mumbai, Maharashtra 400003</span></div>
+            <div class="info-row"><strong>Phone</strong><span>+91 93724 94734</span></div>
+            <div class="info-row"><strong>Timing</strong><span>Please confirm on call before visiting.</span></div>
+          </div>
+          <div class="info-card">
+            <h3>Quick customer actions</h3>
+            <p>Instead of only “Call”, the website gives customers multiple easy actions.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+              <a class="btn btn-primary" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20want%20to%20visit%20Ayesha.B%20Official.%20Please%20confirm%20today%27s%20timing." target="_blank" rel="noopener">Confirm timing</a>
+              <a class="btn" href="https://maps.google.com/?q=Shop%20No%2011%2C%20Miya%20Ahmed%20Chotani%20Marg%2C%2043-A%2C%20Mohammed%20Ali%20Rd%2C%20Ajmer%2C%20Bhendi%20Bazaar%2C%20Mumbai%20400003" target="_blank" rel="noopener">Open Maps</a>
+              <a class="btn" href="tel:+919372494734">Call shop</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2>Customer journey made simple.</h2>
+          <p>A simple catalogue website can work without full payment integration at the start. The owner can begin with WhatsApp enquiries and later add online payments if required.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Browse</h3><p>Customer checks collections and sample products from mobile.</p></article>
+          <article class="step"><h3>Ask</h3><p>Every product can open WhatsApp with a ready-made enquiry message.</p></article>
+          <article class="step"><h3>Visit</h3><p>Directions, address and call button reduce confusion for first-time visitors.</p></article>
+          <article class="step"><h3>Convert</h3><p>Owner can close sales on WhatsApp or invite customer to the store.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="review-card">
+          <div>
+            <h2>Online presence can build more trust.</h2>
+            <p>A polished website can help the shop look more professional online, especially for customers checking Google before visiting. Later, the site can include verified reviews, real customer photos and a QR feedback system.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20saw%20the%20Ayesha.B%20Official%20website%20preview%20and%20want%20to%20discuss%20next%20steps." target="_blank" rel="noopener">Discuss next steps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Ayesha.B Official — Sample Website Preview</strong><br />
+        <span>Prepared as a concept presentation by Khubaans Technologies / Khubaans CyberLabs.</span>
+      </div>
+      <div class="sample-note">Note: Publicly available visuals and details are used only for preview/mockup purpose. Final website should use owner-approved photos, pricing, stock, logo files and written content.</div>
+    </div>
+  </footer>
+
+  <a class="btn float-whatsapp" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20want%20to%20know%20more%20about%20Ayesha.B%20Official%20collections." target="_blank" rel="noopener">WhatsApp Enquiry</a>
+
+  <script>
+    const root = document.documentElement;
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.theme;
+        root.setAttribute('data-theme', theme);
+        themeButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
