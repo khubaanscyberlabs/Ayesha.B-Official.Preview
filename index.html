@@ -571,6 +571,256 @@
       .footer-inner { display: block; }
       .float-whatsapp { left: 18px; right: 18px; }
     }
+
+
+    /* Mobile-first polish added after review */
+    @media (max-width: 680px) {
+      body { overflow-x: hidden; }
+      .preview-ribbon {
+        position: relative;
+        top: auto;
+        padding: 7px 12px;
+        font-size: 10px;
+        line-height: 1.35;
+        letter-spacing: .06em;
+      }
+      .navbar {
+        top: 0;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+      }
+      .nav-inner {
+        min-height: 64px;
+        width: calc(100% - 24px);
+        gap: 10px;
+      }
+      .brand {
+        min-width: 0;
+        gap: 9px;
+        flex: 1;
+      }
+      .brand-logo {
+        width: 46px;
+        height: 36px;
+        border-radius: 10px;
+        padding: 5px;
+      }
+      .brand-title {
+        font-size: 18px;
+        white-space: nowrap;
+      }
+      .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: .10em;
+        white-space: nowrap;
+      }
+      .nav-actions {
+        flex-shrink: 0;
+      }
+      .nav-actions .btn-primary {
+        padding: 9px 12px;
+        font-size: 12px;
+        box-shadow: none;
+      }
+      .theme-panel {
+        width: calc(100% - 24px);
+        margin: 12px auto 0;
+        padding: 10px;
+        border-radius: 18px;
+        box-shadow: 0 10px 26px rgba(0,0,0,.12);
+      }
+      .theme-panel h4 {
+        margin-bottom: 8px;
+        font-size: 10px;
+        text-align: center;
+      }
+      .theme-grid {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0 2px 2px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+      .theme-grid::-webkit-scrollbar { display: none; }
+      .theme-btn {
+        flex: 0 0 auto;
+        min-width: 118px;
+        padding: 8px 9px;
+        border-radius: 999px;
+        flex-direction: row;
+        justify-content: space-between;
+        font-size: 11px;
+        scroll-snap-align: start;
+      }
+      .swatch { width: 24px; height: 16px; }
+      .hero {
+        min-height: auto;
+      }
+      .hero-inner {
+        width: calc(100% - 24px);
+        padding: 34px 0 42px;
+        gap: 24px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        padding: 7px 10px;
+        max-width: 100%;
+      }
+      h1 {
+        font-size: clamp(35px, 11vw, 44px);
+        line-height: .98;
+        letter-spacing: -.035em;
+        margin-top: 16px;
+      }
+      .hero-text {
+        font-size: 15px;
+        line-height: 1.65;
+        margin: 16px 0 22px;
+      }
+      .hero-cta {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .btn, button.btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 13px;
+        box-shadow: none;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .stat {
+        border-radius: 16px;
+        padding: 12px 8px;
+        text-align: center;
+      }
+      .stat strong {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+      .stat span {
+        font-size: 10.5px;
+        line-height: 1.25;
+      }
+      .hero-card {
+        border-radius: 24px;
+        padding: 10px;
+        margin-top: 2px;
+      }
+      .hero-card img {
+        height: 320px;
+        border-radius: 18px;
+        object-position: top center;
+      }
+      .hero-card-caption {
+        padding: 12px 4px 0;
+        align-items: flex-start;
+      }
+      .hero-card-caption h3 { font-size: 23px; }
+      .hero-card-caption p { font-size: 12px; }
+      section { padding: 46px 0; }
+      .container { width: calc(100% - 24px); }
+      .section-head { margin-bottom: 20px; }
+      .section-head h2 {
+        font-size: clamp(31px, 9vw, 39px);
+        line-height: 1;
+      }
+      .section-head p {
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .collection-grid, .product-grid, .steps { gap: 12px; }
+      .collection-card {
+        min-height: 168px;
+        padding: 20px;
+        border-radius: 22px;
+      }
+      .collection-card h3 { font-size: 28px; }
+      .collection-card p { font-size: 13px; line-height: 1.55; }
+      .product-card, .info-card, .review-card, .step { border-radius: 22px; }
+      .product-image-wrap img {
+        height: 285px;
+        object-position: top center;
+      }
+      .product-body { padding: 15px; }
+      .product-body h3 { font-size: 24px; }
+      .product-body p { font-size: 13px; margin: 8px 0 12px; }
+      .product-meta {
+        align-items: flex-start;
+        font-size: 12.5px;
+      }
+      .badge {
+        top: 10px;
+        left: 10px;
+        font-size: 10px;
+        padding: 6px 9px;
+      }
+      .split { gap: 16px; }
+      .store-photo {
+        min-height: 0;
+        height: 300px;
+        border-radius: 24px;
+      }
+      .info-card { padding: 20px; }
+      .info-card h3 { font-size: 28px; }
+      .info-row {
+        gap: 6px;
+        padding: 12px 0;
+      }
+      .info-row strong { font-size: 11px; }
+      .info-row span { font-size: 13px; line-height: 1.55; }
+      .info-card div[style] {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 10px !important;
+      }
+      .step { padding: 20px; }
+      .step::before {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        margin-bottom: 16px;
+      }
+      .step h3 { font-size: 25px; }
+      .step p { font-size: 13px; }
+      .review-card {
+        padding: 22px;
+        gap: 18px;
+      }
+      .review-card h2 {
+        font-size: clamp(30px, 9vw, 38px);
+        line-height: 1;
+      }
+      .review-card p { font-size: 14px; }
+      footer { padding: 34px 0 86px; }
+      .footer-inner { font-size: 13px; }
+      .sample-note { margin-top: 12px; }
+      .float-whatsapp {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        min-height: 48px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-title { font-size: 16px; }
+      .brand-subtitle { font-size: 8px; }
+      .nav-actions .btn-primary { padding: 8px 10px; font-size: 11px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .stat { text-align: left; display: flex; align-items: center; gap: 10px; }
+      .stat strong { margin: 0; }
+      .hero-card img, .product-image-wrap img { height: 260px; }
+    }
+
   </style>
 </head>
 <body>
