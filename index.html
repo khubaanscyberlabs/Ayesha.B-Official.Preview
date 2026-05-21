@@ -811,6 +811,126 @@
       }
     }
 
+
+    /* KCL UI/UX mobile refinement v2: sober header, compact CTAs, premium theme selector */
+    @media (max-width: 680px) {
+      .nav-inner {
+        min-height: 58px;
+        justify-content: center;
+      }
+      .brand {
+        justify-content: center;
+        flex: 0 1 auto;
+      }
+      .nav-actions {
+        display: none !important;
+      }
+      .brand-title {
+        font-size: 17px;
+      }
+      .brand-subtitle {
+        font-size: 8.5px;
+        letter-spacing: .12em;
+      }
+
+      .theme-panel {
+        width: calc(100% - 24px);
+        margin: 10px auto 0;
+        padding: 10px 10px 8px;
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--surface) 58%, transparent);
+        border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+        box-shadow: none;
+      }
+      .theme-panel h4 {
+        text-align: left;
+        font-size: 9.5px;
+        letter-spacing: .16em;
+        margin: 0 0 8px 2px;
+        color: var(--muted);
+      }
+      .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+        overflow: visible;
+        padding: 0;
+      }
+      .theme-btn {
+        min-width: 0;
+        width: 100%;
+        min-height: 58px;
+        padding: 7px 4px;
+        border-radius: 16px;
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 5px;
+        font-size: 9px;
+        line-height: 1.05;
+        background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+        box-shadow: none;
+      }
+      .theme-btn span {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .theme-btn.active {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent-2) 20%, var(--surface));
+      }
+      .swatch {
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+      }
+
+      .hero-inner {
+        padding-top: 28px;
+      }
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn, button.btn {
+        width: auto;
+        min-height: 38px;
+        padding: 9px 13px;
+        font-size: 12px;
+        border-radius: 999px;
+        box-shadow: none;
+      }
+      .hero-cta .btn {
+        flex: 0 0 auto;
+      }
+      .info-card div[style] {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      .info-card div[style] .btn {
+        width: 100%;
+        padding-inline: 10px;
+      }
+      .info-card div[style] .btn:first-child {
+        grid-column: 1 / -1;
+      }
+      .review-card .btn {
+        width: fit-content;
+      }
+      footer { padding-bottom: 34px; }
+      .float-whatsapp { display: none !important; }
+    }
+
+    @media (max-width: 420px) {
+      .theme-grid { gap: 5px; }
+      .theme-btn { font-size: 8px; min-height: 54px; padding: 6px 3px; }
+      .swatch { width: 24px; height: 24px; }
+      .hero-cta .btn { padding: 8px 11px; font-size: 11.5px; }
+    }
+
     @media (max-width: 380px) {
       .brand-title { font-size: 16px; }
       .brand-subtitle { font-size: 8px; }
@@ -843,13 +963,12 @@
       </div>
       <div class="nav-actions">
         <a class="btn" href="https://maps.google.com/?q=Shop%20No%2011%2C%20Miya%20Ahmed%20Chotani%20Marg%2C%2043-A%2C%20Mohammed%20Ali%20Rd%2C%20Ajmer%2C%20Bhendi%20Bazaar%2C%20Mumbai%20400003" target="_blank" rel="noopener">Directions</a>
-        <a class="btn btn-primary" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20saw%20your%20Ayesha.B%20Official%20catalogue%20preview.%20Please%20share%20more%20details." target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </nav>
 
   <aside class="theme-panel" aria-label="Colour options">
-    <h4>Try colour options</h4>
+    <h4>Preview colour styles</h4>
     <div class="theme-grid">
       <button class="theme-btn active" data-theme="rose-noir"><span>Rose Noir</span><i class="swatch rose"></i></button>
       <button class="theme-btn" data-theme="emerald-gold"><span>Emerald Gold</span><i class="swatch emerald"></i></button>
@@ -867,8 +986,8 @@
           <h1>Elegant occasion wear, now easier to explore online.</h1>
           <p class="hero-text">A premium mobile-friendly concept for Ayesha.B Official where customers can browse collections, enquire on WhatsApp, get directions, and understand the store before visiting.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#catalogue">Explore sample catalogue</a>
-            <a class="btn" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20want%20to%20enquire%20about%20Ayesha.B%20Official%20collections." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+            <a class="btn btn-primary" href="#catalogue">View Catalogue</a>
+            <a class="btn" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20want%20to%20enquire%20about%20Ayesha.B%20Official%20collections." target="_blank" rel="noopener">WhatsApp Enquiry</a>
           </div>
           <div class="hero-stats">
             <div class="stat"><strong>01</strong><span>Catalogue-style product browsing</span></div>
@@ -1025,8 +1144,6 @@
       <div class="sample-note">Note: Publicly available visuals and details are used only for preview/mockup purpose. Final website should use owner-approved photos, pricing, stock, logo files and written content.</div>
     </div>
   </footer>
-
-  <a class="btn float-whatsapp" href="https://wa.me/919372494734?text=Assalamu%20Alaikum%2C%20I%20want%20to%20know%20more%20about%20Ayesha.B%20Official%20collections." target="_blank" rel="noopener">WhatsApp Enquiry</a>
 
   <script>
     const root = document.documentElement;
